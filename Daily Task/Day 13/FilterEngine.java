@@ -1,6 +1,7 @@
 
 import java.util.*;
 import java.util.function.*;
+import java.util.stream.*;
 
 public class FilterEngine {
 
@@ -192,6 +193,72 @@ public class FilterEngine {
 
         products.stream()
                 .filter(priceCheck)
+                .forEach(System.out::println);
+
+        // 12. STREAMS API
+
+        // A. Stream creation
+        System.out.println("\n=== STREAM CREATION ===");
+
+        Stream.of("Java", "Spring", "React")
+                .forEach(System.out::println);
+
+        // B. Intermediate operations: filter, map, sorted, distinct
+        System.out.println("\n=== INTERMEDIATE OPERATIONS ===");
+
+        products.stream()
+                .filter(p -> p.getPrice() < 5000)
+                .map(Product::getName)
+                .distinct()
+                .sorted()
+                .forEach(System.out::println);
+
+        // C. Terminal operations: count
+        long count = products.stream()
+                .filter(Product::isInStock)
+                .count();
+
+        System.out.println("\nIn-stock product count: " + count);
+
+        // D. Terminal operation: reduce
+        double totalPrice = products.stream()
+                .map(Product::getPrice)
+                .reduce(0.0, Double::sum);
+
+        System.out.println("Total product price: " + totalPrice);
+
+        // E. Collectors API: toList
+        List<String> productNames = products.stream()
+                .map(Product::getName)
+                .collect(Collectors.toList());
+
+        System.out.println("\n=== COLLECTORS TO LIST ===");
+        System.out.println(productNames);
+
+        // F. Collectors API: groupingBy
+        Map<String, List<Product>> groupedProducts =
+                products.stream()
+                        .collect(Collectors.groupingBy(
+                                Product::getCategory));
+
+        System.out.println("\n=== GROUPING BY CATEGORY ===");
+        groupedProducts.forEach((category, list) ->
+                System.out.println(category + ": " + list));
+
+        // G. Collectors API: joining
+        String names = products.stream()
+                .map(Product::getName)
+                .collect(Collectors.joining(", "));
+
+        System.out.println("\n=== JOINING PRODUCT NAMES ===");
+        System.out.println(names);
+
+        // H. Parallel streams awareness
+        System.out.println("\n=== PARALLEL STREAM ===");
+
+        products.parallelStream()
+                .filter(Product::isInStock)
+                .map(Product::getName)
                 .forEach(System.out::println);
     }
 }
