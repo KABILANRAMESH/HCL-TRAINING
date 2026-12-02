@@ -1,63 +1,47 @@
-
-# Day 15 – Concurrency Essentials & Modern Java Features
+# Day 15 – Optional & Date/Time API
 
 ## Learning Objectives
+- Optional class
+- Handling null values
+- Avoiding NullPointerException
+- Java Date/Time API
+- Date and time formatting
 
-- Callable and Future
-- CompletableFuture
-- Asynchronous programming
-- Java 9–21 key features
+## Practical Exercise: Optional & Date/Time Demo
 
-## Part 1: Concurrency Essentials
+**File:** `OptionalDateTimeDemo.java`
 
-**File:** `ConcurrencyDemo.java`
+### Optional Class
+- Optional.of()
+- Optional.ofNullable()
+- Optional.empty()
+- isPresent()
+- ifPresent()
+- orElse()
+- orElseGet()
+- orElseThrow()
 
-### Concepts Practised
+### Date/Time API
+- LocalDate
+- LocalTime
+- LocalDateTime
+- Period
+- Duration
+- DateTimeFormatter
+- Adding and subtracting days
 
-- Callable interface
-- Future and get()
-- CompletableFuture
-- supplyAsync()
-- runAsync()
-- thenApply()
-- thenCombine()
-
-### Practical Implementation
-
-- Executed tasks using Callable.
-- Retrieved results using Future.
-- Created asynchronous tasks using CompletableFuture.
-- Transformed and combined asynchronous results.
-
-## Part 2: Java 9–21 Key Features
-
-**File:** `ModernJavaFeatures.java`
-
-### Concepts Practised
-
-- var keyword (Java 10)
-- Text blocks (Java 15)
-- Switch expressions (Java 14)
-- Records (Java 16)
-- Sealed classes (Java 17)
-- Pattern matching for instanceof (Java 16)
-- Pattern matching for switch (Java 21)
-
-### Practical Implementation
-
-- Used var for local variable declarations.
-- Created multiline strings using text blocks.
-- Used switch expressions to select departments.
-- Created a Patient record.
-- Implemented a sealed class with permitted subclasses.
-- Used pattern matching for type checking.
+## Practical Implementation
+- Handled missing patient phone and address values.
+- Provided default values using Optional.
+- Displayed current date and time.
+- Created a hospital appointment date and time.
+- Calculated the difference between dates.
+- Calculated appointment duration.
+- Formatted appointment date and time.
 
 ## Assessment
-
-- ConcurrencyDemo.java: Successfully compiled and executed.
-- ModernJavaFeatures.java: Successfully compiled and executed.
-- All practical examples produced expected results.
+- OptionalDateTimeDemo.java: Successfully compiled and executed.
+- All Optional and Date/Time examples produced expected results.
 
 ## Git Branch
-
-`day-15-concurrency-modern-java`
+`day-14-optional-date-time` (original branch)
