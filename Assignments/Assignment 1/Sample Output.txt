@@ -1,29 +1,8 @@
 ========== PASSED STUDENTS ==========
-101 - Arun - 85 - Grade B
-103 - Kiran - 72 - Grade C
-104 - Deepak - 95 - Grade A
-106 - Sanjay - 65 - Grade D
-107 - Vijay - 55 - Grade E
-108 - Manoj - 90 - Grade A
-110 - Kumar - 78 - Grade C
-
-========== STUDENT REPORT ==========
-
-Total Students  : 10
-Passed Students : 7
-Failed Students : 3
-Highest Mark    : 95
-Average Mark    : 66.50
-
-Student Found: Kiran
-Student Not Found: 999
-
-========== BOUNDARY TESTS ==========
-Grade for 0: F
-Grade for 50: E
-Grade for 100: A
-
-========== INVALID INPUT TESTS ==========
-Invalid Marks: Marks must be between 0 and 100
-Invalid ID: Invalid student ID
-Invalid Name: Student name cannot be empty
+101 - Arun - 85
+103 - Kiran - 72
+104 - Deepak - 95
+106 - Sanjay - 65
+107 - Vijay - 55
+108 - Manoj - 90
+110 - Kumar - 78

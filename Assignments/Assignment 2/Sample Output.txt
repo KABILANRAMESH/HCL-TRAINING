@@ -1,0 +1,15 @@
+Student Found: Kiran
+Student Not Found: 999
+
+========== STUDENT REPORT ==========
+
+Total Students  : 10
+Passed Students : 7
+Failed Students : 3
+Highest Mark    : 95
+Average Mark    : 66.50
+
+========== BOUNDARY TESTS ==========
+Grade for 0: F
+Grade for 50: E
+Grade for 100: A
