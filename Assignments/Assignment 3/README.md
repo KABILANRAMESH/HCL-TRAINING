@@ -8,7 +8,7 @@
 
 \### Description
 
-A Java console application for managing student records - Version Two.
+A Java console application for managing student records with add, display, search and count features.
 
 
 \### Features
