@@ -16,28 +16,34 @@ public class StudentRecordApp {
         }
 
         void display() {
-            System.out.println("ID: " + id +
-                    ", Name: " + name +
-                    ", Department: " + department);
+            System.out.println("ID: " + id);
+            System.out.println("Name: " + name);
+            System.out.println("Department: " + department);
+            System.out.println("----------------------");
         }
     }
 
     public static void main(String[] args) {
 
-        Scanner sc = new Scanner(System.in);
         ArrayList<Student> students = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
 
-        while (true) {
-            System.out.println("\n===== Student Record Application =====");
+        int choice;
+
+        do {
+            System.out.println("\n===== STUDENT RECORD MANAGEMENT =====");
             System.out.println("1. Add Student");
             System.out.println("2. Display Students");
             System.out.println("3. Search Student");
             System.out.println("4. Exit");
-            System.out.print("Enter choice: ");
+            System.out.println("5. Count Students");
+            System.out.print("Enter your choice: ");
 
-            int choice = sc.nextInt();
+            choice = sc.nextInt();
+            sc.nextLine();
 
             switch (choice) {
+
                 case 1:
                     System.out.print("Enter Student ID: ");
                     int id = sc.nextInt();
@@ -83,13 +89,19 @@ public class StudentRecordApp {
                     break;
 
                 case 4:
-                    System.out.println("Application closed.");
-                    sc.close();
-                    return;
+                    System.out.println("Exiting application...");
+                    break;
+
+                case 5:
+                    System.out.println("Total Students: " + students.size());
+                    break;
 
                 default:
-                    System.out.println("Invalid choice.");
+                    System.out.println("Invalid choice. Try again.");
             }
-        }
+
+        } while (choice != 4);
+
+        sc.close();
     }
 }
