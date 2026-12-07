@@ -1,10 +1,14 @@
 
-package com.hospital.opd.security;
+package com.hospital.opd.doctor;
 
 import com.hospital.opd.doctor.Doctor;
 import com.hospital.opd.doctor.DoctorRepository;
 import com.hospital.opd.exception.ConflictException;
 import com.hospital.opd.exception.ResourceNotFoundException;
+import com.hospital.opd.security.AppUser;
+import com.hospital.opd.security.AppUserRepository;
+import com.hospital.opd.security.DoctorAccountLinkRequest;
+import com.hospital.opd.security.Role;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
