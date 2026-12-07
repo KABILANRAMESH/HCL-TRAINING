@@ -1,0 +1,36 @@
+
+package com.hospital.opd.invoice;
+
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/invoices")
+public class InvoicePdfController {
+
+    private final InvoicePdfService invoicePdfService;
+
+    public InvoicePdfController(
+            InvoicePdfService invoicePdfService) {
+
+        this.invoicePdfService = invoicePdfService;
+    }
+
+    @GetMapping("/{billId}/pdf")
+    public ResponseEntity<byte[]> downloadInvoice(
+            @PathVariable Long billId) {
+
+        byte[] pdf = invoicePdfService.generateInvoice(billId);
+
+        return ResponseEntity.ok()
+                .header(
+                        HttpHeaders.CONTENT_DISPOSITION,
+                        "attachment; filename=invoice-" + billId + ".pdf"
+                )
+                .contentType(MediaType.APPLICATION_PDF)
+                .body(pdf);
+    }
+}
