@@ -1,0 +1,49 @@
+# Assignment 5 – SQL and Database
+
+## 1. Database Design
+Created three tables: Student, Course, and Enrollment.
+
+- Student: Stores student details such as ID, name, department, age, and email.
+- Course: Stores course details such as course ID, course name, instructor, and credits.
+- Enrollment: Stores student-course enrollment details, marks, and enrollment date.
+
+## 2. Primary Key and Foreign Key
+- Student_id is the Primary Key in the Student table.
+- Course_id is the Primary Key in the Course table.
+- Enrollment_id is the Primary Key in the Enrollment table.
+- Student_id and Course_id in Enrollment are Foreign Keys.
+
+## 3. Data Insertion
+Inserted 10 student records, 5 course records, and 15 enrollment records.
+
+## 4. SQL Queries
+Used the following SQL commands:
+- WHERE – Filters records based on a condition.
+- IN – Checks multiple possible values.
+- BETWEEN – Selects values within a range.
+- LIKE – Searches for a matching pattern.
+- INNER JOIN – Displays matching records from related tables.
+- LEFT JOIN – Displays all records from the left table, including unmatched records.
+- GROUP BY – Groups records based on a column.
+- HAVING – Filters grouped records.
+- COUNT() – Counts records.
+- AVG() – Calculates the average marks.
+
+## 5. Normalization
+The database follows Third Normal Form (3NF).
+
+- 1NF: Each column contains atomic values.
+- 2NF: Every non-key attribute depends on the complete primary key.
+- 3NF: There are no transitive dependencies between non-key attributes.
+
+Separate tables reduce data duplication and maintain data consistency.
+
+## 6. Transaction Management
+- COMMIT permanently saves the transaction.
+- ROLLBACK cancels the changes made in the current transaction.
+
+Tested COMMIT by inserting a student named Manoj.
+Tested ROLLBACK by inserting a student named Naveen and cancelling the transaction.
+
+## 7. Conclusion
+Successfully designed and implemented a Student Course Management Database using MySQL. Executed SQL queries, joins, aggregate functions, and transaction commands.
