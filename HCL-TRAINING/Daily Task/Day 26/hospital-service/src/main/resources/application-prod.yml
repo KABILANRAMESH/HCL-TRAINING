@@ -1,0 +1,11 @@
+server:
+  port: 8081
+
+hospital:
+  name: HCL Production Hospital
+  city: Coimbatore
+  max-appointments: 500
+
+logging:
+  level:
+    com.hcl.hospital: INFO

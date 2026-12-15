@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: hospital-service
+  profiles:
+    active: dev
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+hospital:
+  name: HCL Training Hospital
+  city: Default City
+  max-appointments: 50
