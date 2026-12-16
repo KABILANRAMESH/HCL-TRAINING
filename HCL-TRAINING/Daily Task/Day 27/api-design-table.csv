@@ -1,0 +1,21 @@
+
+Resource,HTTP Method,API URL,Request,Response,Expected Status Code
+Authentication,POST,/api/v1/auth/register,Registration details,AuthResponse with token and user details,201 Created
+Authentication,POST,/api/v1/auth/login,Email and password,AuthResponse with token and role,200 OK
+Patients,GET,/api/v1/patients,None,List of patients,200 OK
+Doctors,GET,/api/v1/doctors,None,List of doctors,200 OK
+Appointments,POST,/api/v1/appointments,Patient ID doctor ID date and time,Created appointment details,201 Created
+Appointments,GET,/api/v1/appointments,None,List of appointments,200 OK
+Appointments,GET,/api/v1/appointments/{id},Appointment ID,Appointment details,200 OK
+Appointments,PATCH,/api/v1/appointments/{id}/cancel,Appointment ID,Updated appointment status,200 OK
+Doctor Portal,GET,/api/v1/doctors/me/appointments,Optional appointment date,Doctor's assigned appointments,200 OK
+Patient Portal,GET,/api/v1/patient-portal/profile,None,Patient profile details,200 OK
+Patient Portal,GET,/api/v1/patient-portal/appointments,None,Patient's appointments,200 OK
+Patient Portal,POST,/api/v1/patient-portal/appointments,Doctor ID date and time,Created appointment details,201 Created
+OPD Queue,GET,/api/v1/opd/queue,None,OPD queue details,200 OK
+OPD Queue,POST,/api/v1/opd/check-in/{appointmentId},Appointment ID,Check-in result,200 OK
+Consultations,POST,/api/v1/consultations,Appointment ID diagnosis and notes,Created consultation,201 Created
+Prescriptions,POST,/api/v1/prescriptions,Consultation ID and medicine details,Created prescription,201 Created
+Departments,GET,/api/v1/departments,None,List of departments,200 OK
+Bills,GET,/api/v1/bills,None,List of bills,200 OK
+Invoices,GET,/api/v1/invoices/{billId}/pdf,Bill ID,PDF invoice,200 OK
