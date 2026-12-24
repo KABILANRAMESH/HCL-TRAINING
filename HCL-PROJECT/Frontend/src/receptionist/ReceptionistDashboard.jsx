@@ -17,10 +17,85 @@ function ReceptionistDashboard({ user, onLogout }) {
 
     const [loading, setLoading] = useState(true)
     const [booking, setBooking] = useState(false)
+    const [checkingIn, setCheckingIn] = useState(null)
     const [message, setMessage] = useState('')
     const [error, setError] = useState('')
 
     const today = new Date().toLocaleDateString('en-CA')
+
+    const styles = {
+        page: {
+            minHeight: '100vh',
+            padding: '30px',
+            background: '#F9FAF7',
+            color: '#263B32',
+            fontFamily: 'Arial, sans-serif',
+        },
+        header: {
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            flexWrap: 'wrap',
+            gap: '15px',
+            marginBottom: '25px',
+        },
+        card: {
+            background: '#FFFFFF',
+            padding: '22px',
+            borderRadius: '12px',
+            border: '1px solid #E0E6E1',
+            boxShadow: '0 2px 8px rgba(19,66,53,0.04)',
+            minWidth: 0,
+        },
+        input: {
+            width: '100%',
+            padding: '11px',
+            border: '1px solid #C0C8C3',
+            borderRadius: '7px',
+            marginTop: '7px',
+            boxSizing: 'border-box',
+            background: '#FFFFFF',
+            color: '#263B32',
+            fontSize: '14px',
+        },
+        label: {
+            fontSize: '13px',
+            fontWeight: '600',
+            color: '#46584E',
+        },
+        button: {
+            padding: '10px 17px',
+            background: '#134235',
+            color: '#FFFFFF',
+            border: 'none',
+            borderRadius: '7px',
+            cursor: 'pointer',
+            fontWeight: '600',
+            fontSize: '13px',
+        },
+        secondaryButton: {
+            padding: '9px 14px',
+            background: '#EAF2ED',
+            color: '#134235',
+            border: '1px solid #D5E2D9',
+            borderRadius: '7px',
+            cursor: 'pointer',
+            fontWeight: '600',
+            fontSize: '12px',
+        },
+        cell: {
+            padding: '13px 12px',
+            borderBottom: '1px solid #E9EEEA',
+            textAlign: 'left',
+            fontSize: '13px',
+            whiteSpace: 'nowrap',
+        },
+        heading: {
+            color: '#134235',
+            fontSize: '18px',
+            margin: '0',
+        },
+    }
 
     async function loadDashboard() {
         try {
@@ -91,6 +166,7 @@ function ReceptionistDashboard({ user, onLogout }) {
 
     async function handleCheckIn(appointmentId) {
         try {
+            setCheckingIn(appointmentId)
             setError('')
             setMessage('')
 
@@ -104,45 +180,9 @@ function ReceptionistDashboard({ user, onLogout }) {
             await loadDashboard()
         } catch (err) {
             setError(getErrorMessage(err))
+        } finally {
+            setCheckingIn(null)
         }
-    }
-
-    const styles = {
-        page: {
-            minHeight: '100vh',
-            padding: '30px',
-            background: '#f4f6fa',
-            color: '#263247',
-            fontFamily: 'Arial, sans-serif',
-        },
-        card: {
-            background: '#fff',
-            padding: '22px',
-            borderRadius: '12px',
-            marginBottom: '22px',
-            boxShadow: '0 2px 10px rgba(0,0,0,0.06)',
-        },
-        input: {
-            width: '100%',
-            padding: '11px',
-            border: '1px solid #d5dce5',
-            borderRadius: '7px',
-            marginTop: '7px',
-            boxSizing: 'border-box',
-        },
-        button: {
-            padding: '10px 17px',
-            background: '#2563eb',
-            color: '#fff',
-            border: 'none',
-            borderRadius: '7px',
-            cursor: 'pointer',
-        },
-        cell: {
-            padding: '12px',
-            borderBottom: '1px solid #e5e7eb',
-            textAlign: 'left',
-        },
     }
 
     function displayValue(value) {
@@ -155,213 +195,341 @@ function ReceptionistDashboard({ user, onLogout }) {
         return String(value)
     }
 
+    function statusStyle(status) {
+        const colors = {
+            BOOKED: { background: '#FFF4D6', color: '#946200' },
+            CONFIRMED: { background: '#E5F0FF', color: '#245B9B' },
+            CHECKED_IN: { background: '#DDF4E6', color: '#176B3A' },
+            IN_CONSULTATION: { background: '#EDE7FF', color: '#6741A5' },
+            COMPLETED: { background: '#E5F3EA', color: '#286343' },
+            CANCELLED: { background: '#FDE8E7', color: '#B42318' },
+        }
+
+        return {
+            display: 'inline-block',
+            padding: '5px 9px',
+            borderRadius: '20px',
+            fontSize: '11px',
+            fontWeight: '700',
+            ...colors[status] || { background: '#EEF1EF', color: '#46584E' },
+        }
+    }
+
     const queueColumns = [
-        ...new Set(queue.flatMap((item) => Object.keys(item || {}))),
+        { key: 'tokenNumber', label: 'Token' },
+        { key: 'patientName', label: 'Patient' },
+        { key: 'doctorName', label: 'Doctor' },
+        { key: 'department', label: 'Department' },
+        { key: 'status', label: 'Status' },
+        { key: 'checkInTime', label: 'Check-in Time' },
     ]
 
     return (
         <main style={styles.page}>
-            <header style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '15px',
-                marginBottom: '25px',
-            }}>
+            <header style={styles.header}>
                 <div>
-                    <h1>Hospital OPD</h1>
-                    <p>Receptionist Dashboard</p>
-                    <p>Signed in as {user?.email}</p>
+                    <h1 style={{
+                        margin: '0 0 5px',
+                        color: '#134235',
+                        fontSize: '27px',
+                    }}>
+                        Hospital OPD
+                    </h1>
+
+                    <p style={{
+                        margin: '0 0 7px',
+                        color: '#607268',
+                        fontSize: '14px',
+                    }}>
+                        Receptionist Dashboard
+                    </p>
+
+                    <p style={{
+                        margin: 0,
+                        color: '#78877F',
+                        fontSize: '12px',
+                    }}>
+                        Signed in as {user?.email}
+                    </p>
                 </div>
 
                 <button
-                    style={{ ...styles.button, background: '#dc2626' }}
+                    style={{
+                        ...styles.button,
+                        background: '#B42318',
+                    }}
                     onClick={onLogout}
                 >
                     Logout
                 </button>
             </header>
 
-            {error && (
+            {(error || message) && (
                 <div style={{
-                    ...styles.card,
-                    background: '#fee2e2',
-                    color: '#b91c1c',
-                }}>
-                    {error}
-                </div>
-            )}
-
-            {message && (
-                <div style={{
-                    ...styles.card,
-                    background: '#dcfce7',
-                    color: '#166534',
-                }}>
-                    {message}
-                </div>
-            )}
-
-            <section style={styles.card}>
-                <h2>Book Appointment for Patient</h2>
-
-                <form onSubmit={handleBooking}>
-                    <div style={{ marginBottom: '15px' }}>
-                        <label>Select Patient</label>
-                        <select
-                            style={styles.input}
-                            value={patientId}
-                            onChange={(e) => setPatientId(e.target.value)}
-                            required
-                        >
-                            <option value="">Choose a patient</option>
-
-                            {patients.map((patient) => (
-                                <option key={patient.id} value={patient.id}>
-                                    {patient.fullName} - {patient.medicalId}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-
-                    <div style={{ marginBottom: '15px' }}>
-                        <label>Select Doctor</label>
-                        <select
-                            style={styles.input}
-                            value={doctorId}
-                            onChange={(e) => setDoctorId(e.target.value)}
-                            required
-                        >
-                            <option value="">Choose a doctor</option>
-
-                            {doctors.map((doctor) => (
-                                <option key={doctor.id} value={doctor.id}>
-                                    {doctor.fullName} - {doctor.specialization}
-                                </option>
-                            ))}
-                        </select>
-                    </div>
-
-                    <div style={{ marginBottom: '15px' }}>
-                        <label>Appointment Date</label>
-                        <input
-                            type="date"
-                            min={today}
-                            style={styles.input}
-                            value={appointmentDate}
-                            onChange={(e) => setAppointmentDate(e.target.value)}
-                            required
-                        />
-                    </div>
-
-                    <div style={{ marginBottom: '15px' }}>
-                        <label>Appointment Time</label>
-                        <input
-                            type="time"
-                            style={styles.input}
-                            value={appointmentTime}
-                            onChange={(e) => setAppointmentTime(e.target.value)}
-                            required
-                        />
-                    </div>
-
-                    <button
-                        type="submit"
-                        style={styles.button}
-                        disabled={booking}
-                    >
-                        {booking ? 'Booking...' : 'Book Appointment'}
-                    </button>
-                </form>
-            </section>
-
-            <section style={styles.card}>
-                <div style={{
+                    padding: '13px 16px',
+                    marginBottom: '20px',
+                    borderRadius: '9px',
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    flexWrap: 'wrap',
+                    gap: '12px',
+                    background: error ? '#FDE8E7' : '#E5F3EA',
+                    color: error ? '#B42318' : '#176B3A',
+                    border: `1px solid ${error ? '#F5C4C1' : '#C6E6D0'}`,
+                    fontSize: '13px',
                 }}>
-                    <h2>All Appointments</h2>
+                    <span>{error || message}</span>
 
                     <button
-                        style={{ ...styles.button, background: '#059669' }}
-                        onClick={loadDashboard}
+                        onClick={() => {
+                            setError('')
+                            setMessage('')
+                        }}
+                        style={{
+                            border: 'none',
+                            background: 'transparent',
+                            color: 'inherit',
+                            cursor: 'pointer',
+                            fontSize: '18px',
+                        }}
                     >
-                        Refresh
+                        ×
                     </button>
                 </div>
+            )}
 
-                {loading ? (
-                    <p>Loading appointments...</p>
-                ) : appointments.length === 0 ? (
-                    <p>No appointments found.</p>
-                ) : (
-                    <div style={{ overflowX: 'auto' }}>
-                        <table style={{
-                            width: '100%',
-                            borderCollapse: 'collapse',
-                        }}>
-                            <thead>
-                            <tr>
-                                {[
-                                    'Patient',
-                                    'Doctor',
-                                    'Date',
-                                    'Time',
-                                    'Status',
-                                    'Action',
-                                ].map((heading) => (
-                                    <th key={heading} style={styles.cell}>
-                                        {heading}
-                                    </th>
+            <div style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 330px), 1fr))',
+                gap: '20px',
+                alignItems: 'start',
+                marginBottom: '22px',
+            }}>
+                <section style={styles.card}>
+                    <h2 style={{
+                        ...styles.heading,
+                        marginBottom: '20px',
+                    }}>
+                        Book Appointment
+                    </h2>
+
+                    <p style={{
+                        margin: '-10px 0 20px',
+                        color: '#78877F',
+                        fontSize: '12px',
+                    }}>
+                        Create an appointment for a patient.
+                    </p>
+
+                    <form onSubmit={handleBooking}>
+                        <div style={{ marginBottom: '17px' }}>
+                            <label style={styles.label}>
+                                Select Patient
+                            </label>
+
+                            <select
+                                style={styles.input}
+                                value={patientId}
+                                onChange={(e) => setPatientId(e.target.value)}
+                                required
+                            >
+                                <option value="">Choose a patient</option>
+
+                                {patients.map((patient) => (
+                                    <option key={patient.id} value={patient.id}>
+                                        {patient.fullName} - {patient.medicalId}
+                                    </option>
                                 ))}
-                            </tr>
-                            </thead>
+                            </select>
+                        </div>
 
-                            <tbody>
-                            {appointments.map((appointment) => (
-                                <tr key={appointment.id}>
-                                    <td style={styles.cell}>
-                                        {appointment.patient?.fullName || '-'}
-                                    </td>
-                                    <td style={styles.cell}>
-                                        {appointment.doctor?.fullName || '-'}
-                                    </td>
-                                    <td style={styles.cell}>
-                                        {appointment.appointmentDate}
-                                    </td>
-                                    <td style={styles.cell}>
-                                        {appointment.appointmentTime}
-                                    </td>
-                                    <td style={styles.cell}>
-                                        {appointment.status}
-                                    </td>
-                                    <td style={styles.cell}>
-                                        {['BOOKED', 'CONFIRMED'].includes(
-                                            appointment.status,
-                                        ) ? (
-                                            <button
-                                                style={{
-                                                    ...styles.button,
-                                                    background: '#059669',
-                                                }}
-                                                onClick={() =>
-                                                    handleCheckIn(appointment.id)
-                                                }
-                                            >
-                                                Check In
-                                            </button>
-                                        ) : '-'}
-                                    </td>
-                                </tr>
-                            ))}
-                            </tbody>
-                        </table>
+                        <div style={{ marginBottom: '17px' }}>
+                            <label style={styles.label}>
+                                Select Doctor
+                            </label>
+
+                            <select
+                                style={styles.input}
+                                value={doctorId}
+                                onChange={(e) => setDoctorId(e.target.value)}
+                                required
+                            >
+                                <option value="">Choose a doctor</option>
+
+                                {doctors.map((doctor) => (
+                                    <option key={doctor.id} value={doctor.id}>
+                                        {doctor.fullName} - {doctor.specialization}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div style={{ marginBottom: '17px' }}>
+                            <label style={styles.label}>
+                                Appointment Date
+                            </label>
+
+                            <input
+                                type="date"
+                                min={today}
+                                style={styles.input}
+                                value={appointmentDate}
+                                onChange={(e) => setAppointmentDate(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <div style={{ marginBottom: '20px' }}>
+                            <label style={styles.label}>
+                                Appointment Time
+                            </label>
+
+                            <input
+                                type="time"
+                                style={styles.input}
+                                value={appointmentTime}
+                                onChange={(e) => setAppointmentTime(e.target.value)}
+                                required
+                            />
+                        </div>
+
+                        <button
+                            type="submit"
+                            style={{
+                                ...styles.button,
+                                width: '100%',
+                                opacity: booking ? 0.7 : 1,
+                            }}
+                            disabled={booking}
+                        >
+                            {booking ? 'Booking...' : 'Book Appointment'}
+                        </button>
+                    </form>
+                </section>
+
+                <section style={styles.card}>
+                    <div style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        flexWrap: 'wrap',
+                        gap: '12px',
+                        marginBottom: '18px',
+                    }}>
+                        <div>
+                            <h2 style={styles.heading}>
+                                All Appointments
+                            </h2>
+
+                            <p style={{
+                                color: '#78877F',
+                                fontSize: '12px',
+                                margin: '6px 0 0',
+                            }}>
+                                {appointments.length} appointments
+                            </p>
+                        </div>
+
+                        <button
+                            style={styles.secondaryButton}
+                            onClick={loadDashboard}
+                            disabled={loading}
+                        >
+                            {loading ? 'Refreshing...' : '↻ Refresh'}
+                        </button>
                     </div>
-                )}
-            </section>
+
+                    {loading ? (
+                        <p style={{ color: '#78877F', fontSize: '13px' }}>
+                            Loading appointments...
+                        </p>
+                    ) : appointments.length === 0 ? (
+                        <p style={{ color: '#78877F', fontSize: '13px' }}>
+                            No appointments found.
+                        </p>
+                    ) : (
+                        <div style={{ overflowX: 'auto' }}>
+                            <table style={{
+                                width: '100%',
+                                borderCollapse: 'collapse',
+                            }}>
+                                <thead>
+                                <tr style={{ background: '#F3F7F3' }}>
+                                    {[
+                                        'Patient',
+                                        'Doctor',
+                                        'Date',
+                                        'Time',
+                                        'Status',
+                                        'Action',
+                                    ].map((heading) => (
+                                        <th
+                                            key={heading}
+                                            style={{
+                                                ...styles.cell,
+                                                color: '#52665A',
+                                                fontSize: '11px',
+                                            }}
+                                        >
+                                            {heading}
+                                        </th>
+                                    ))}
+                                </tr>
+                                </thead>
+
+                                <tbody>
+                                {appointments.map((appointment) => (
+                                    <tr key={appointment.id}>
+                                        <td style={styles.cell}>
+                                            {appointment.patient?.fullName || '-'}
+                                        </td>
+
+                                        <td style={styles.cell}>
+                                            {appointment.doctor?.fullName || '-'}
+                                        </td>
+
+                                        <td style={styles.cell}>
+                                            {appointment.appointmentDate || '-'}
+                                        </td>
+
+                                        <td style={styles.cell}>
+                                            {appointment.appointmentTime || '-'}
+                                        </td>
+
+                                        <td style={styles.cell}>
+                                                <span style={statusStyle(appointment.status)}>
+                                                    {appointment.status}
+                                                </span>
+                                        </td>
+
+                                        <td style={styles.cell}>
+                                            {['BOOKED', 'CONFIRMED'].includes(
+                                                appointment.status,
+                                            ) ? (
+                                                <button
+                                                    style={{
+                                                        ...styles.button,
+                                                        padding: '7px 11px',
+                                                        fontSize: '11px',
+                                                        opacity: checkingIn === appointment.id ? 0.7 : 1,
+                                                    }}
+                                                    disabled={checkingIn !== null}
+                                                    onClick={() => handleCheckIn(appointment.id)}
+                                                >
+                                                    {checkingIn === appointment.id
+                                                        ? 'Checking...'
+                                                        : 'Check In'}
+                                                </button>
+                                            ) : '-'}
+                                        </td>
+                                    </tr>
+                                ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </section>
+            </div>
 
             <section style={styles.card}>
                 <div style={{
@@ -369,21 +537,40 @@ function ReceptionistDashboard({ user, onLogout }) {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                     flexWrap: 'wrap',
+                    gap: '12px',
+                    marginBottom: '18px',
                 }}>
-                    <h2>OPD Queue</h2>
+                    <div>
+                        <h2 style={styles.heading}>
+                            OPD Queue
+                        </h2>
+
+                        <p style={{
+                            color: '#78877F',
+                            fontSize: '12px',
+                            margin: '6px 0 0',
+                        }}>
+                            {queue.length} patients in queue
+                        </p>
+                    </div>
 
                     <button
-                        style={{ ...styles.button, background: '#059669' }}
+                        style={styles.secondaryButton}
                         onClick={loadDashboard}
+                        disabled={loading}
                     >
-                        Refresh Queue
+                        {loading ? 'Refreshing...' : '↻ Refresh Queue'}
                     </button>
                 </div>
 
                 {loading ? (
-                    <p>Loading OPD queue...</p>
+                    <p style={{ color: '#78877F', fontSize: '13px' }}>
+                        Loading OPD queue...
+                    </p>
                 ) : queue.length === 0 ? (
-                    <p>No patients are currently in the OPD queue.</p>
+                    <p style={{ color: '#78877F', fontSize: '13px' }}>
+                        No patients are currently in the OPD queue.
+                    </p>
                 ) : (
                     <div style={{ overflowX: 'auto' }}>
                         <table style={{
@@ -391,10 +578,17 @@ function ReceptionistDashboard({ user, onLogout }) {
                             borderCollapse: 'collapse',
                         }}>
                             <thead>
-                            <tr>
+                            <tr style={{ background: '#F3F7F3' }}>
                                 {queueColumns.map((column) => (
-                                    <th key={column} style={styles.cell}>
-                                        {column}
+                                    <th
+                                        key={column.key}
+                                        style={{
+                                            ...styles.cell,
+                                            color: '#52665A',
+                                            fontSize: '11px',
+                                        }}
+                                    >
+                                        {column.label}
                                     </th>
                                 ))}
                             </tr>
@@ -404,8 +598,14 @@ function ReceptionistDashboard({ user, onLogout }) {
                             {queue.map((item, index) => (
                                 <tr key={item.id ?? item.appointmentId ?? index}>
                                     {queueColumns.map((column) => (
-                                        <td key={column} style={styles.cell}>
-                                            {displayValue(item[column])}
+                                        <td key={column.key} style={styles.cell}>
+                                            {column.key === 'status' && item[column.key] ? (
+                                                <span style={statusStyle(item[column.key])}>
+                                                        {displayValue(item[column.key])}
+                                                    </span>
+                                            ) : (
+                                                displayValue(item[column.key])
+                                            )}
                                         </td>
                                     ))}
                                 </tr>
