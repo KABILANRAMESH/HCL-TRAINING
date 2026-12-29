@@ -1,0 +1,13 @@
+# Sample Sanitized Application Logs
+
+```text
+2026-12-29 09:24:06 INFO  [requestId=N/A] Assignment9Application - Starting application
+2026-12-29 09:24:08 INFO  [requestId=N/A] Assignment9Application - Application started successfully
+
+2026-12-29 09:25:11 INFO  [requestId=834e2dbf] BookService - Fetching book details
+
+2026-12-29 09:26:20 INFO  [requestId=08bb8c26] BookService - Book validation successful
+
+2026-12-29 09:26:24 WARN  [requestId=eadfa706] BookService - Book validation failed: Invalid title
+2026-12-29 09:26:24 WARN  [requestId=eadfa706] GlobalExceptionHandler - Validation failed: Book title is required
+```
